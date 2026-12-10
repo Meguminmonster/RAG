@@ -10,7 +10,7 @@
 #                                                                              #
 # **************************************************************************** #
 
-.PHONY: install run debug clean lint
+.PHONY: install run debug clean lint lint-strict
 
 export UV_CACHE_DIR = /sgoinfre/students/jpedra-v/uv_cache
 export HF_HOME = /sgoinfre/students/jpedra-v/hf_cache
@@ -19,14 +19,19 @@ install:
 	uv sync
 
 run:
-	#...
+	uv run python -m src $(ARGS)
 
-run-debug:
-	#...
+debug:
+	uv run python -m pdb -m src $(ARGS)
 
 clean:
-	#...
+	find . -type d -name __pycache__ -not -path "./.venv/*" -exec rm -rf {} +
+	rm -rf .mypy_cache .pytest_cache
 
 lint:
-	flake8 src
-	mypy src --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	uv run flake8 .
+	uv run mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+
+lint-strict:
+	uv run flake8 .
+	uv run mypy . --strict
