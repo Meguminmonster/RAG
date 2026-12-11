@@ -1,7 +1,6 @@
 """Pydantic data models exchanged between the RAG pipeline stages."""
 import uuid
 from typing import List
-
 from pydantic import BaseModel, Field
 
 
