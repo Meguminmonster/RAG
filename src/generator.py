@@ -57,11 +57,14 @@ class Generator:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
+        model_cls: Any = AutoModelForCausalLM
+        tokenizer_cls: Any = AutoTokenizer
+
         self.max_new_tokens = max_new_tokens
         self.max_context_chars = max_context_chars
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.tokenizer: Any = AutoTokenizer.from_pretrained(model_name)
-        self.model: Any = AutoModelForCausalLM.from_pretrained(model_name)
+        self.tokenizer: Any = tokenizer_cls.from_pretrained(model_name)
+        self.model: Any = model_cls.from_pretrained(model_name)
         self.model.to(self.device)
         self.model.eval()
 

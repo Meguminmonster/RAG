@@ -57,7 +57,8 @@ def recall_at_k(
     }
     if not truth:
         raise ValueError("The dataset has no answered questions.")
-    found = {r.question_id: r.retrieved_sources for r in results.search_results}
+    found = {r.question_id: r.retrieved_sources
+             for r in results.search_results}
     scores: dict[int, float] = {}
     for k in ks:
         total = sum(
