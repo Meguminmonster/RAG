@@ -1,7 +1,6 @@
 """Answer generation with Qwen/Qwen3-0.6B."""
 import re
 from typing import Any
-
 from .models import MinimalSource
 
 MODEL_NAME = "Qwen/Qwen3-0.6B"

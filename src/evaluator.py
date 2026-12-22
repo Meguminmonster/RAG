@@ -1,6 +1,5 @@
 """Recall@k, computed like the official moulinette (IoU >= 0.05)."""
 from typing import Iterable
-
 from .models import (
     AnsweredQuestion,
     MinimalSource,

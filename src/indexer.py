@@ -1,9 +1,7 @@
 """Build and load the on-disk index (chunks + BM25 statistics)."""
 import json
 from pathlib import Path
-
 from tqdm import tqdm
-
 from .bm25 import BM25
 from .chunking import Chunk, chunk_file
 from .tokenizer import tokenize

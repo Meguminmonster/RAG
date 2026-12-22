@@ -10,6 +10,7 @@ dependencies = [
     "torch>=2.14.1",
     "tqdm>=4.70.1",
     "transformers>=5.20.2",
+    "types-tqdm>=4.70.0.20261217",
 ]
 
 [dependency-groups]
@@ -21,3 +22,7 @@ dev = [
 
 [tool.mypy]
 exclude = ['^data/', '^\.venv/']
+
+[[tool.mypy.overrides]]
+module = ["fire", "fire.*"]
+ignore_missing_imports = true

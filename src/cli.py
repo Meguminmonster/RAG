@@ -3,9 +3,7 @@ import functools
 import sys
 from pathlib import Path
 from typing import Callable, ParamSpec
-
 from tqdm import tqdm
-
 from .evaluator import DEFAULT_KS, recall_at_k
 from .indexer import (
     DEFAULT_INDEX_DIR,
